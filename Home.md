@@ -93,23 +93,21 @@
 
 ## OCR
 
-### OCR 라이브러리 선정
-- Tesseract, Google Cloud Vision, Amazon Rekognition 등
+### OCR 모델 선정
+- Paddle, Tesseract, Google Cloud Vision, Amazon Rekognition 등(현재 Paddle 사용중)
 - 라이브러리 특성 및 성능 비교
 
 ### OCR 파라미터 튜닝
 - 언어 모델 선택
 - 문자 인식 옵션 조정
 
-### OCR 결과 후처리
-- 숫자 및 기호 추출
-- 불필요한 문자 제거
-
 ## 후처리
 
 ### 데이터 정제
 - OCR 결과 검증 및 보정
 - 이상치 제거
+- 숫자 및 기호 추출
+- 불필요한 문자 제거
 
 ### 데이터 종합
 - 프레임별 스킬 데미지 집계
