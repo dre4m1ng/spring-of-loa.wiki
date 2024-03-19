@@ -87,10 +87,8 @@
 - OCR 성능 평가를 통한 최적 조합 선정
 (e.g. 잡음 제거 후, 형태학 연산)
 ![apply_denoising-apply_morphological_operations](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/edcbaf10-1824-4e92-88f5-0160c670cf4d)
-[원본을 OCR 한 경우보다는 모델의 예측 자신감이 떨어진 모습]
+[원본을 OCR 한 경우보다는 모델의 예측 자신감이 떨어진 모습. 원본은 0.94% 확신]
 
-![image](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/481a7b83-c614-493c-89c1-d87eec9f1695)
-[원본을 그대로 OCR 한 경우]
 
 아직은 다양한 전처리 기법을 적용시켜서 변화를 관찰 중. 더 나은 조합에 대한 탐구가 필요.  
 
