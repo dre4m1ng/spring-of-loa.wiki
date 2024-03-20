@@ -1,4 +1,4 @@
-(24.3.19 수정)
+(24.3.20 수정)
 # Welcome to the spring-of-loa wiki!
 
 ## 개요
@@ -53,8 +53,7 @@
 1. **RGB 색상 범위 선택**
   - **목적**: 일반 공격(흰색)과 크리티컬 공격(노란색)의 색을 제외한 색들을 대체해서 인식율을 높힙니다.
   - **방법**: 지정된 색상 범위에 속하는 픽셀은 유지하고, 나머지 픽셀은 제거하거나 다른 색상으로 대체합니다.
-![preprocess_image](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/cb23ae1d-bd91-447c-bd8c-067c1a66f536)
-
+![preprocess_image](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/cb23ae1d-bd91-447c-bd8c-067c1a66f536) <img width="50%">
 
 2. **에지 검출**
   - **목적**: 이미지에서 객체의 경계 또는 윤곽선을 식별하는 것입니다.
