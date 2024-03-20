@@ -1,4 +1,7 @@
 (24.3.20 수정)
+전처리 부분 정리 중
+
+
 # Welcome to the spring-of-loa wiki!
 
 ## 개요
@@ -53,36 +56,40 @@
 1. **RGB 색상 범위 선택**
   - **목적**: 일반 공격(흰색)과 크리티컬 공격(노란색)의 색을 제외한 색들을 대체해서 인식율을 높힙니다.
   - **방법**: 지정된 색상 범위에 속하는 픽셀은 유지하고, 나머지 픽셀은 제거하거나 다른 색상으로 대체합니다.
-![preprocess_image](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/cb23ae1d-bd91-447c-bd8c-067c1a66f536) <img width="50%">
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/cb23ae1d-bd91-447c-bd8c-067c1a66f536" width="40%">
 
 2. **에지 검출**
   - **목적**: 이미지에서 객체의 경계 또는 윤곽선을 식별하는 것입니다.
-  - **방법**: 이미지의 밝기 변화를 감지하여 경계선을 찾아냅니다. 주로 사용되는 방법으로는 캐니 에지 검출과 소벨 에지 검출이 있습니다.
-![apply_edge_detection](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/34f631e4-45fb-4ebf-aa99-6acf00f12301)
-
+  - **방법**: 이미지의 밝기 변화를 감지하여 경계선을 찾아냅니다. 주로 사용되는 방법으로는 캐니 에지 검출과 소벨 에지 검출, scharr 에지 검출이 있습니다. 보통은 캐니 에지 검출이 노이즈에 더욱 강인해서 자주 사용된다고 하며, 아래 그림은 캐니 에지 검출입니다.
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/34f631e4-45fb-4ebf-aa99-6acf00f12301" width="40%">
 
 3. **이진화**
   - **목적**: 이미지를 흰색과 검은색, 두 가지 색상으로 단순화하는 것입니다.
   - **방법**: 이미지의 픽셀 값을 임계값과 비교하여 임계값 이상이면 흰색, 이하면 검은색으로 변환합니다.
-![apply_binarization](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/a0d39d2d-aef8-4359-9eb7-8fbb8a1aff33)
-
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/a0d39d2d-aef8-4359-9eb7-8fbb8a1aff33" width="40%">
 
 4. **잡음 제거**
   - **목적**: 이미지에서 불필요한 노이즈나 작은 객체를 제거하는 것입니다.
   - **방법**: 가우시안 블러링 등의 필터를 적용하여 이미지를 평탄화함으로써 노이즈를 감소시킵니다.
-![apply_denoising](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/4fe4fcba-c6b3-485e-903a-d5733c7b500d)
-
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/4fe4fcba-c6b3-485e-903a-d5733c7b500d" width="40%">
 
 5. **형태학 연산**
   - **목적**: 이미지의 형태를 변형하여 객체의 구조를 단순화하거나 강조하는 것입니다.
   - **방법**: 침식(erosion)과 팽창(dilation) 연산을 통해 객체의 경계를 조정하고, 열기(opening)와 닫기(closing) 연산을 통해 작은 구멍을 제거하거나 객체를 분리합니다.
-![apply_morphological_operations](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/81cabf75-7fed-446b-a05d-fd44edb70fcf)
-
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/81cabf75-7fed-446b-a05d-fd44edb70fcf" width="40%">
 
 6. **윤곽선 검출**
   - **목적**: 이미지에서 객체의 경계를 따라 윤곽선을 추출하는 것입니다.
   - **방법**: 이진화된 이미지에서 객체의 경계를 추적하여 윤곽선을 검출합니다.
-![image_contour](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/533425d3-fc92-458a-9869-f1accaa3f85f)
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/533425d3-fc92-458a-9869-f1accaa3f85f" width="40%">
+
+7. **히스토그램 평탄화**
+8. **CLAHE**
+9. **필터링**
+10. **샤프닝**
+11. **블러링**
+12. **라플라시안**
+
 
 
 위의 전처리 기법들을 적절히 조합하여 사용하면 이미지에서 원하는 정보를 효과적으로 추출할 수'도' 있습니다.  
@@ -92,7 +99,8 @@
 - 다양한 전처리 방식 조합 실험
 - OCR 성능 평가를 통한 최적 조합 선정
 (e.g. 잡음 제거 후, 형태학 연산)
-![apply_denoising-apply_morphological_operations](https://github.com/dre4m1ng/spring-of-loa/assets/125938272/edcbaf10-1824-4e92-88f5-0160c670cf4d)
+<img src="https://github.com/dre4m1ng/spring-of-loa/assets/125938272/edcbaf10-1824-4e92-88f5-0160c670cf4d" width="40%">
+
 [원본을 OCR 한 경우보다는 모델의 예측 자신감이 떨어진 모습. 원본은 0.94% 확신]
 
 
